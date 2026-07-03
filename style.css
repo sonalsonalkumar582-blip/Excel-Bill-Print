@@ -1,0 +1,178 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #18bc9c;
+    --dark-color: #333;
+    --light-color: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #eef2f3;
+    color: var(--dark-color);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Invoice Header */
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.company-details input {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-color);
+    border: none;
+    border-bottom: 2px dashed #ccc;
+    outline: none;
+    width: 100%;
+    background: transparent;
+}
+
+.invoice-details input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Table Styling (Excel Look) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+input.table-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* Summary Section */
+.summary-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.words-section {
+    width: 50%;
+    font-style: italic;
+    color: #555;
+}
+
+.calculation-section {
+    width: 40%;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 16px;
+    align-items: center;
+}
+
+.calc-row.total-payable {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d9534f;
+    border-top: 2px solid #ddd;
+    padding-top: 10px;
+}
+
+.calc-row input {
+    width: 100px;
+    text-align: right;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Action Buttons */
+.btn-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-add { background-color: var(--secondary-color); color: white; }
+.btn-save { background-color: #3498db; color: white; }
+.btn-print { background-color: #e67e22; color: white; }
+.btn-admin { background-color: #9b59b6; color: white; margin-left: auto; }
+button:hover { opacity: 0.9; }
+
+/* Admin Section */
+.admin-panel {
+    margin-top: 40px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: none;
+}
+
+/* Print Optimization (Jab PDF ya Print nikalenge tab ye kaam karega) */
+@media print {
+    body { 
+        background: white; 
+        padding: 0; 
+    }
+    .container { 
+        box-shadow: none; 
+        max-width: 100%; 
+        padding: 0; 
+    }
+    /* Jo cheezein bill par nahi dikhni chahiye unhe hide karne ke liye */
+    .btn-container, .admin-panel, .btn-add, .delete-btn { 
+        display: none !important; 
+    }
+    input { 
+        border: none !important; 
+        background: transparent !important; 
+    }
+    .invoice-header { 
+        border-bottom: 2px solid #000; 
+    }
+    th { 
+        background-color: #333 !important; 
+        color: white !important; 
+    }
+}

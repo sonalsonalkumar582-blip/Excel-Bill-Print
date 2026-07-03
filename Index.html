@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="invoice">
+    <div class="invoice-header">
+        <div class="company-details">
+            <input type="text" id="companyName" value="APNI COMPANY KA NAAM" title="Click to edit company name">
+            <p style="margin: 5px 0 0 0; color: #777;">Tax Invoice / Bill</p>
+        </div>
+        <div class="invoice-details">
+            <strong>Date: </strong><input type="date" id="invoiceDate"><br><br>
+            <strong>Invoice No: </strong><span id="invoiceNum">101</span>
+        </div>
+    </div>
+
+    <table id="invoiceTable">
+        <thead>
+            <tr>
+                <th style="width: 5%;">S.No</th>
+                <th style="width: 50%;">Product Description</th>
+                <th style="width: 10%;">Qty</th>
+                <th style="width: 15%;">Rate</th>
+                <th style="width: 15%;">Amount</th>
+                <th class="delete-btn" style="width: 5%;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><input type="text" class="table-input desc" placeholder="Item Name"></td>
+                <td><input type="number" class="table-input qty" placeholder="Qty" oninput="calculateRow(this)"></td>
+                <td><input type="number" class="table-input rate" placeholder="Rate" oninput="calculateRow(this)"></td>
+                <td><input type="number" class="table-input amount" value="0" oninput="calculateFinalTotal()" placeholder="0.00"></td>
+                <td class="delete-btn"><button onclick="deleteRow(this)" style="background:#d9534f; color:white; padding:2px 8px; border:none; cursor:pointer;">X</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="btn-add" onclick="addRow()">+ Add Item</button>
+
+    <div class="summary-container">
+        <div class="words-section">
+            <strong>Amount in Words:</strong>
+            <div id="amountInWords" style="margin-top: 10px; font-weight: bold; color: #2c3e50;">Zero Rupees Only</div>
+        </div>
+        <div class="calculation-section">
+            <div class="calc-row">
+                <span>Total:</span>
+                <span id="subTotal">0.00</span>
+            </div>
+            <div class="calc-row">
+                <span>Advance Paid:</span>
+                <input type="number" id="advancePaid" value="0" oninput="calculateFinalTotal()">
+            </div>
+            <div class="calc-row total-payable">
+                <span>Total Payable:</span>
+                <span id="totalPayable">0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-save" onclick="saveInvoice()">Save Data</button>
+        <button class="btn-print" onclick="window.print()">Print / Download PDF</button>
+        <button class="btn-admin" onclick="toggleAdminPanel()">Admin History</button>
+    </div>
+</div>
+
+<div class="container admin-panel" id="adminPanel">
+    <h2>Admin Dashboard (Encrypted History)</h2>
+    <p><em>Data is stored in encrypted format. Decrypted here only for authorized Admin.</em></p>
+    <table id="historyTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Invoice No</th>
+                <th>Company</th>
+                <th>Total Bill</th>
+                <th>Advance</th>
+                <th>Payable</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
